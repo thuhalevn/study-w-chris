@@ -1,0 +1,521 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Sơ đồ ôn tập Sử 9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday — học sinh ôn thi
+   IDEA sơ đồ tư duy bút màu: mỗi chương một màu, nhánh ra bài, lá là sự kiện có năm và icon loại sự kiện
+   PICTURE dải thời gian 1918→1991 (thế giới trên, Việt Nam dưới) + cây sự kiện từng chương
+   COLOUR trắng, mực đen, đỏ / xanh dương / xanh lá
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro
+   LAYOUT laptop: dải thời gian toàn chiều rộng, rồi 3 cây trái→phải; điện thoại: cây thụt lề dọc */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b606b,#a3a8b3);--line:light-dark(#d9dce2,#30343b);--panel:light-dark(#f6f7f9,#1a1d22);--red:light-dark(#d1283f,#ff6b7d);--blue:light-dark(#1d5fd6,#6ea2ff);--green:light-dark(#168a4f,#4fd18e);--naq:light-dark(#c2650a,#f5a54a);--on:light-dark(#ffffff,#101215)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 8px}
+.sub{color:var(--mute);margin:0;max-width:70ch}
+.sub a{color:inherit}
+.ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px}
+.legend span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tools button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tools button:hover{border-color:var(--ink)}
+.tools button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto;margin-top:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--panel)}
+.tl{position:relative;min-width:900px;margin:0 24px}
+.lane{position:absolute;transform:translate(-100%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;line-height:1.15}
+.lane .li{font-size:22px;line-height:1}
+.lane small{font-size:10.5px;font-weight:600;color:var(--mute)}
+.brk{position:absolute;height:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--green),var(--green)) center/100% 2px no-repeat;opacity:.55}
+.brk span{background:var(--panel);color:var(--green);font-weight:700;font-size:14px;letter-spacing:-2px;padding:0 4px;line-height:1}
+.bar{position:absolute;height:10px;border-radius:5px;display:block}
+.grid{position:absolute;width:0;border-left:1px solid var(--line);opacity:.45;z-index:0}
+.tick{position:absolute;font-size:11px;font-weight:300;opacity:.7;color:var(--mute);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.ms{position:absolute;white-space:nowrap;font-size:13px;line-height:1.3;background:var(--panel);padding:2px 5px;border-radius:6px;z-index:2}
+.ms{font-family:inherit;color:var(--ink);border:0;text-align:left;cursor:pointer}
+.ms:hover{text-decoration:underline;text-underline-offset:3px}
+.ms:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ev:focus{outline:none}
+.ev.hit{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent);transition:box-shadow .3s}
+#tip{--c:var(--blue);position:fixed;z-index:50;width:max-content;max-width:min(260px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px 8px;box-shadow:0 4px 12px rgba(0,0,0,.08);pointer-events:none;font-size:14px;line-height:1.35}
+#tip .th{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+#tip .cat{font-size:12px;color:var(--mute)}
+#tip strong{display:block;font-size:15px;font-weight:700}
+.ms b{display:flex;gap:4px;align-items:center;font-variant-numeric:tabular-nums}
+.per{position:absolute;font-size:12px;line-height:16px;color:var(--mute);white-space:nowrap;background:var(--panel);padding:0 4px;border-radius:4px;z-index:2;opacity:.9}
+.per span{opacity:.75;font-variant-numeric:tabular-nums}
+.tl.focus .per{opacity:.22}
+.stem{position:absolute;width:0;border-left:1.5px dotted var(--mute);opacity:.6;z-index:1}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid;transform:translate(-50%,-50%);z-index:3}
+#rel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5}
+.tl .ms,.tl .dot,.tl .stem{transition:opacity .15s}
+.tl.focus .ms,.tl.focus .dot,.tl.focus .stem{opacity:.22}
+.tl.focus .ms.on{opacity:1;box-shadow:0 0 0 1.5px var(--ink)}
+.tl.focus .ms.cur{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+@media(prefers-reduced-motion:reduce){.tl .ms,.tl .dot,.tl .stem{transition:none}}
+.ch{--c:var(--blue);margin-top:28px}
+.chh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:12px}
+.chh h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.02em;font-weight:800;color:var(--c)}
+.chh p{margin:0;color:var(--mute);font-size:15px}
+.tree{position:relative;padding:6px 0}
+.tree>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.t{display:flex;align-items:center;gap:40px;position:relative}
+.kids{display:flex;flex-direction:column;gap:8px;flex:1}
+.n1+.kids{gap:10px}
+.n0+.kids{gap:22px}
+.node{position:relative;z-index:1;flex:none}
+.n0{width:150px;background:var(--c);color:var(--on);border-radius:18px;padding:16px;font-weight:800;font-size:18px;line-height:1.15}
+.n0{font-family:inherit;text-align:left;border:0;cursor:pointer}
+.n0 .pm{color:var(--on)}
+.n0:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent)}
+.n0:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.n0 small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:6px}
+.n1,.n2{font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:var(--bg)}
+.n1{width:190px;border:2.5px solid var(--c);border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.25}
+.n2{width:150px;border:0;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;line-height:1.25;color:var(--c);background:color-mix(in srgb,var(--c) 11%,var(--bg))}
+.n1:hover,.n2:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.n1:focus-visible,.n2:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.pm{float:right;font-weight:800;color:var(--c);margin-left:6px}
+.star{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:var(--on);background:var(--c);border-radius:6px;padding:1px 7px}
+.ev{flex:0 1 390px;display:flex;gap:10px;align-items:baseline;border:1.5px solid var(--line);border-radius:12px;padding:7px 11px;background:var(--bg)}
+.yr{flex:none;display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg));border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums;align-self:flex-start}
+.ev .tx{font-weight:600;font-size:15px;line-height:1.3}
+.ev small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.t.shut>.kids{display:none}
+.ev .tx{flex:1}
+.more{flex:none;align-self:flex-start;display:inline-flex;gap:3px;align-items:center;font:inherit;font-size:12px;font-weight:700;color:var(--c);background:none;border:1px solid transparent;border-radius:7px;padding:2px 6px;cursor:pointer}
+.more:hover,.more[aria-expanded=true]{border-color:color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.more:focus-visible,.go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.relp{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:7px}
+.det .info+.relp{margin-top:10px}
+.relp li{font-size:13px;line-height:1.35}
+.relp .rk{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.ev:has(.det:not([hidden])){flex-basis:560px}
+.det{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.det[hidden]{display:none}
+.det .info{margin:0;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--ink)}
+.more .cnt{display:inline-flex;gap:2px;align-items:center;margin-left:4px;padding-left:5px;border-left:1px solid var(--line)}
+.more .cnt .ic{width:13px;height:13px}
+.go{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left;display:inline}
+.go:hover .gt{text-decoration:underline;text-underline-offset:3px}
+.go .yr{margin-right:5px;font-size:12px;padding:0 5px}
+.relp .why{display:block;color:var(--mute);font-weight:400;margin-top:2px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.notes h2{grid-column:1/-1;margin:0;font-size:clamp(20px,2.2vw,24px);font-weight:800;letter-spacing:-.01em}
+.note{border:1.5px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px}
+.note h3{margin:0 0 10px;font-size:16px;font-weight:700}
+.note dl{margin:0;display:grid;gap:12px}
+.note dt{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14.5px}
+.note dd{margin:3px 0 0;font-size:14px;line-height:1.5}
+.note .eg{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.note .tip2{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px}
+.note dt svg.rl{width:46px;height:14px;flex:none;overflow:visible}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:899px){
+ .tree>svg{display:none}
+ .t{flex-direction:column;align-items:stretch;gap:8px}
+ .kids{margin-left:14px;padding-left:14px;border-left:2.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+ .n0,.n1,.n2{width:auto}
+ .ev{flex:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-war" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></symbol>
+  <symbol id="i-econ" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-6M16 8h4v4"/></symbol>
+  <symbol id="i-org" viewBox="0 0 24 24"><path d="M5 22V3M5 4h13l-2.5 4.5L18 13H5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l7 4V5L7 9H4a1 1 0 0 0-1 1ZM17.5 8.5a5 5 0 0 1 0 7M20 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8ZM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-meet" viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3 2.7-5 6-5s6 2 6 5M14.5 15.2c.5-.1 1-.2 1.5-.2 3.3 0 6 2 6 5"/></symbol>
+  <symbol id="i-sci" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9A2.2 2.2 0 0 0 5 15ZM12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2ZM9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 16v-5M12 8h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></symbol>
+</svg>
+
+<header class="band" style="padding-bottom:8px">
+  <div class="wrap">
+    <h1>Sử 9 học kì I: các sự kiện từ 1918 đến 1991</h1>
+    <p class="sub">Trên dải thời gian: thế giới ở trên, Việt Nam ở dưới. Bấm vào ô bài để thu gọn hoặc mở. Hình thức thi và dạng bài ở <a href="https://claude.ai/artifact/FEBdyabJTLQzUfsiSQ8cdr">doc riêng</a>.</p>
+    <div class="legend" id="legend"></div>    <div class="scroll"><div class="tl" id="tl"></div></div>
+  </div>
+</header>
+
+<div id="tip" role="tooltip" hidden></div>
+<main class="band" style="padding-top:0"><div class="wrap" id="chapters"></div></main>
+
+<section class="band" style="padding-top:0" aria-labelledby="nt"><div class="wrap notes">
+  <h2 id="nt">Chú thích</h2>
+  <div class="note">
+    <h3>“Chiến tranh” hay “phong trào”?</h3>
+    <dl>
+      <dt><svg class="ic"><use href="#i-war"/></svg>Chiến tranh, quân sự</dt>
+      <dd>Lực lượng chính là <b>quân đội, đội vũ trang có tổ chức</b>: chiến tranh giữa các nước, đảo chính, khởi nghĩa vũ trang, thành lập quân đội hay khối quân sự, vũ khí hạt nhân.
+        <span class="eg">Ví dụ: Đức tấn công Ba Lan (1939), Nhật đảo chính Pháp (1945), Khởi nghĩa Yên Bái (1930), Đội VN Tuyên truyền Giải phóng quân (1944), NATO.</span></dd>
+      <dt><svg class="ic"><use href="#i-move"/></svg>Phong trào, đấu tranh</dt>
+      <dd>Lực lượng chính là <b>đông đảo quần chúng</b>: bãi công, biểu tình, mít tinh, đòi quyền lợi, kể cả khi quần chúng nổi dậy giành chính quyền.
+        <span class="eg">Ví dụ: Phong trào Ngũ tứ (1919), Bãi công Ba Son (1925), Phong trào dân chủ (1936–39), Tổng khởi nghĩa – CMT8 (1945).</span></dd>
+    </dl>
+    <p class="tip2">Cách phân biệt: hỏi “<b>ai là lực lượng chính?</b>” Quân đội, đội vũ trang → chiến tranh. Đông đảo nhân dân → phong trào. Vì vậy CMT8 là phong trào (quần chúng là chủ yếu, lực lượng vũ trang chỉ hỗ trợ), còn Đội VN Tuyên truyền Giải phóng quân là quân sự.</p>
+  </div>
+  <div class="note">
+    <h3>3 kiểu quan hệ giữa các sự kiện</h3>
+    <dl>
+      <dt><svg class="rl" viewBox="0 0 46 14"><path d="M2 7H38" stroke="var(--ink)" stroke-width="2"/><path d="M36 2 44 7 36 12z" fill="var(--ink)"/></svg>Nguyên nhân → kết quả</dt>
+      <dd>Sự kiện trước <b>gây ra</b> hoặc tạo điều kiện cho sự kiện sau. Trong phần chi tiết ghi “Dẫn tới” / “Bắt nguồn từ”.
+        <span class="eg">Ví dụ: Nhật đầu hàng → Tổng khởi nghĩa – CMT8; Đại khủng hoảng → Hitler lên cầm quyền.</span></dd>
+      <dt><svg class="rl" viewBox="0 0 46 14"><path d="M4 7H42" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/><circle cx="4" cy="7" r="3" fill="var(--ink)"/><circle cx="42" cy="7" r="3" fill="var(--ink)"/></svg>Mở đầu ↔ kết thúc</dt>
+      <dd>Hai đầu của <b>cùng một quá trình</b>. Ghi “Mở đầu” / “Kết thúc”.
+        <span class="eg">Ví dụ: Liên Xô thành lập (1922) ↔ Liên Xô tan rã (1991); Học thuyết Truman (1947) ↔ Gặp gỡ ở Malta (1989).</span></dd>
+      <dt><svg class="rl" viewBox="0 0 46 14"><path d="M2 7H40" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><path d="M38 3 44 7 38 11" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bước trước → bước sau</dt>
+      <dd>Các bước nối tiếp <b>trong cùng một mạch</b>, bước sau tiếp nối bước trước. Ghi “Trước đó” / “Tiếp theo”.
+        <span class="eg">Ví dụ: Vệ tinh nhân tạo đầu tiên → Gagarin bay vào vũ trụ → Mỹ đưa người lên Mặt Trăng.</span></dd>
+    </dl>
+    <p class="tip2">Rê chuột vào một mốc trên dải thời gian để thấy các đường nối; bấm nút <svg class="ic" style="vertical-align:-2px"><use href="#i-info"/></svg> ở sự kiện trong sơ đồ cây để đọc giải thích.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Bài 5 và Bài 9 có nội dung chi tiết trong bản đáp án của trường (đánh dấu “trọng tâm”). Các bài khác đề cương để trống, sự kiện được tóm tắt theo SGK, nên đối chiếu lại với vở ghi.</div></footer>
+
+<script>
+{
+const CAT={war:'Chiến tranh, quân sự',econ:'Kinh tế',org:'Chính trị, thành lập tổ chức',move:'Phong trào, đấu tranh',doc:'Văn kiện, sách báo',meet:'Hội nghị, ngoại giao',sci:'Khoa học – kĩ thuật'};
+const I=k=>`<svg class="ic" aria-label="${CAT[k]}"><use href="#i-${k}"/></svg>`;
+document.getElementById('legend').innerHTML=Object.keys(CAT).map(k=>`<span>${I(k)}${CAT[k]}</span>`).join('');
+
+const E=(k,y,t,d)=>({k,y,t,d});
+const CH=[
+{id:'c1',c:'--red',t:'Chương 1',s:'Thế giới 1918 – 1945',lead:'Từ nước Nga Xô viết, qua đại khủng hoảng và chủ nghĩa phát xít, đến Chiến tranh thế giới thứ hai.',kids:[
+ {t:'Bài 1. Nước Nga và Liên Xô',kids:[
+  E('war','1918–20','Nội chiến, chống thù trong giặc ngoài','Thực hiện Chính sách cộng sản thời chiến'),
+  E('econ','1921','Chính sách kinh tế mới (NEP)','→ khôi phục kinh tế, cải thiện đời sống'),
+  E('org','12/1922','Liên Xô thành lập'),
+  E('econ','1928–37','Công nghiệp hoá, tập thể hoá nông nghiệp','→ trở thành cường quốc công nghiệp')]},
+ {t:'Bài 2. Châu Âu và nước Mỹ',kids:[
+  E('move','1918–23','Châu Âu khủng hoảng, cao trào cách mạng'),
+  E('org','3/1919','Quốc tế Cộng sản thành lập'),
+  E('econ','1929–33','Đại khủng hoảng kinh tế thế giới','Bắt đầu từ Mỹ, lan khắp thế giới tư bản'),
+  E('org','1933','Hitler lên cầm quyền ở Đức','Chủ nghĩa phát xít hình thành ở châu Âu (Đức, Italy)'),
+  E('econ','1933','Mỹ: Chính sách mới của Roosevelt','Thoát khủng hoảng bằng cải cách')]},
+ {t:'Bài 3. Châu Á',kids:[
+  E('move','1919','Trung Quốc: phong trào Ngũ tứ'),
+  E('org','1921','Đảng Cộng sản Trung Quốc ra đời'),
+  E('move','1920s','Ấn Độ: Gandhi, Đảng Quốc đại','Đấu tranh bất bạo động'),
+  E('org','1920s–30s','Đông Nam Á: nhiều đảng cộng sản ra đời'),
+  E('war','1931–37','Nhật quân phiệt hoá, xâm lược Trung Quốc','9/1931 đánh Đông Bắc; 7/1937 xâm lược toàn Trung Quốc')]},
+ {t:'Bài 4. Chiến tranh thế giới thứ hai',kids:[
+  E('war','1/9/1939','Đức tấn công Ba Lan','→ chiến tranh bùng nổ'),
+  E('war','22/6/1941','Đức tấn công Liên Xô'),
+  E('war','12/1941','Nhật tấn công Trân Châu Cảng','→ Mỹ tham chiến; Đồng minh dần phản công'),
+  E('war','2/1943','Chiến thắng Stalingrad','Bước ngoặt của chiến tranh'),
+  E('war','5/1945','Đức đầu hàng'),
+  E('war','15/8/1945','Nhật đầu hàng','→ phát xít thất bại hoàn toàn; Liên Xô là lực lượng chủ chốt')]}
+]},
+{id:'c2',c:'--blue',t:'Chương 2',s:'Việt Nam 1918 – 1945',lead:'Từ các phong trào yêu nước sau chiến tranh, đến khi Đảng ra đời và giành chính quyền năm 1945.',kids:[
+ {t:'Bài 5. Phong trào dân tộc dân chủ 1918 – 1930',key:1,kids:[
+  {t:'Ở nước ngoài',kids:[
+   E('org','1919','Hội những người yêu nước VN tại Pháp','Phan Châu Trinh'),
+   E('org','1923','Tâm tâm xã ở Quảng Châu'),
+   E('move','1924','Mưu sát Toàn quyền Merlin','Tiếng vang lớn của Tâm tâm xã')]},
+  {t:'Tư sản',kids:[
+   E('econ','1919','Tẩy chay tư sản Hoa kiều','“Dùng hàng Việt Nam”'),
+   E('econ','1923','Chống độc quyền cảng Sài Gòn; Đảng Lập hiến','Đòi quyền lợi kinh tế và chút tự do, dân chủ')]},
+  {t:'Tiểu tư sản',kids:[
+   E('doc','1920s','Nhà xuất bản, báo tiến bộ','Nam Đồng thư xã, Chuông rạn, An Nam trẻ'),
+   E('move','1925–26','Đòi thả Phan Bội Châu; tang Phan Châu Trinh')]},
+  {t:'Công nhân',kids:[
+   E('move','1919–20','Bãi công Charner, thợ nhuộm Chợ Lớn','Đòi quyền lợi kinh tế'),
+   E('move','8/1925','Bãi công Ba Son','Tôn Đức Thắng → đấu tranh tự giác, có mục đích chính trị')]},
+  {t:'Ba tổ chức',kids:[
+   E('org','6/1925','Hội VN Cách mạng Thanh niên','Nguyễn Ái Quốc; Đường Kách mệnh, “Vô sản hoá” 1928'),
+   E('org','1927','Việt Nam Quốc dân Đảng','Nguyễn Thái Học; khuynh hướng dân chủ tư sản'),
+   E('org','1928','Tân Việt cách mạng Đảng','Từ Hội Phục Việt; dần sang khuynh hướng vô sản'),
+   E('war','2/1930','Khởi nghĩa Yên Bái','Quốc dân Đảng thất bại')]}]},
+ {t:'Bài 6. Nguyễn Ái Quốc và sự ra đời của Đảng',kids:[
+  E('doc','6/1919','Gửi Yêu sách của nhân dân An Nam','Tới Hội nghị Versailles'),
+  E('doc','7/1920','Đọc Luận cương của Lenin','→ tìm ra con đường cứu nước'),
+  E('meet','12/1920','Đại hội Tours','Tán thành Quốc tế Cộng sản'),
+  E('org','1929','Ba tổ chức cộng sản ra đời'),
+  E('meet','đầu 1930','Hội nghị hợp nhất ở Hương Cảng','→ Đảng Cộng sản Việt Nam; Nguyễn Ái Quốc chủ trì')]},
+ {t:'Bài 7. Phong trào cách mạng 1930 – 1939',kids:[
+  E('move','1930–31','Phong trào cách mạng','Đỉnh cao: Xô viết Nghệ – Tĩnh'),
+  E('doc','10/1930','Luận cương chính trị (Trần Phú)','Đổi tên Đảng Cộng sản Đông Dương'),
+  E('move','1936–39','Phong trào dân chủ','“Cuộc diễn tập” cho Cách mạng tháng Tám')]},
+ {t:'Bài 8. Cách mạng tháng Tám 1945',kids:[
+  E('war','9/1940','Nhật vào Đông Dương','Nhân dân chịu ách thống trị Pháp – Nhật'),
+  E('war','1940','Khởi nghĩa Bắc Sơn, Nam Kì','Bắc Sơn 9/1940, Nam Kì 11/1940'),
+  E('org','1/1941','Nguyễn Ái Quốc về nước','Trực tiếp lãnh đạo cách mạng; chủ trì Hội nghị Trung ương 8 (5/1941)'),
+  E('org','5/1941','Mặt trận Việt Minh','Do Nguyễn Ái Quốc chủ trương; tập hợp rộng rãi lực lượng yêu nước'),
+  E('war','12/1944','Đội VN Tuyên truyền Giải phóng quân','Lập theo chỉ thị của Hồ Chí Minh; tiền thân Quân đội nhân dân Việt Nam'),
+  E('war','9/3/1945','Nhật đảo chính Pháp','→ cao trào kháng Nhật cứu nước'),
+  E('move','14–28/8','Tổng khởi nghĩa – CMT8','Nhật đầu hàng; 19/8 Hà Nội, 23/8 Huế, 25/8 Sài Gòn'),
+  E('doc','2/9/1945','Tuyên ngôn độc lập','Hồ Chí Minh đọc tại Ba Đình; nước Việt Nam Dân chủ Cộng hoà ra đời')]}
+]},
+{id:'c3',c:'--green',t:'Chương 3',s:'Thế giới 1945 – 1991',lead:'Hai phe Mỹ và Liên Xô đối đầu suốt Chiến tranh lạnh, rồi chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu sụp đổ.',kids:[
+ {t:'Bài 9. Chiến tranh lạnh 1947 – 1989',key:1,kids:[
+  {t:'Mở đầu',kids:[
+   E('doc','3/1947','Học thuyết Truman','Chiến lược toàn cầu → chiến tranh lạnh bắt đầu')]},
+  {t:'Hai phe đối đầu',kids:[
+   E('econ','1947 ⇄ 1949','Kế hoạch Marshall ⇄ SEV','Mỹ: 13 tỉ USD cho 16 nước Tây Âu'),
+   E('war','1949 ⇄ 1955','NATO ⇄ Hiệp ước Warsaw'),
+   E('war','1949','Liên Xô phá độc quyền hạt nhân của Mỹ')]},
+  {t:'Điểm nóng',kids:[
+   E('org','1949','Nước Đức chia đôi','CHLB Đức (9/1949) ⇄ CHDC Đức (10/1949)'),
+   E('war','1950–53','Chiến tranh Triều Tiên','Hàn Quốc (Mỹ) ⇄ CHDCND Triều Tiên (Liên Xô)'),
+   E('war','10/1962','Khủng hoảng tên lửa Cuba'),
+   E('war','1954–75','Mỹ xâm lược Việt Nam','Liên Xô ủng hộ kháng chiến của Việt Nam')]},
+  {t:'Kết thúc',kids:[
+   E('meet','12/1989','Gặp gỡ Xô – Mỹ ở Malta','Tuyên bố chấm dứt chiến tranh lạnh')]}]},
+ {t:'Bài 10. Liên Xô và Đông Âu',kids:[
+  E('org','1944–46','Đông Âu: nhà nước dân chủ nhân dân'),
+  E('econ','1946–50','Liên Xô khôi phục kinh tế'),
+  E('sci','1957','Vệ tinh nhân tạo đầu tiên'),
+  E('sci','1961','Gagarin bay vào vũ trụ'),
+  E('econ','cuối 1970s','Trì trệ, khủng hoảng','Thành tựu KH–KT không giải quyết được mọi vấn đề'),
+  E('org','1985','Liên Xô cải tổ'),
+  E('org','1989','Chế độ XHCN ở Đông Âu sụp đổ'),
+  E('org','12/1991','Liên Xô tan rã')]},
+ {t:'Bài 11. Mỹ và Tây Âu',kids:[
+  E('econ','1945–73','Mỹ: kinh tế số 1 thế giới','Không bị tàn phá, thu lợi lớn từ chiến tranh'),
+  E('sci','1969','Mỹ đưa người lên Mặt Trăng','Tàu Apollo 11; Mỹ là nơi khởi đầu cách mạng KH–KT hiện đại'),
+  E('org','Chính trị','Dân chủ ⇄ Cộng hoà thay nhau cầm quyền','Đối ngoại: chiến lược toàn cầu'),
+  E('econ','1948–51','Tây Âu phục hồi nhờ Marshall'),
+  E('econ','1957','Cộng đồng kinh tế châu Âu (EEC)','Liên kết khu vực; liên minh với Mỹ trong NATO')]}
+]}
+];
+
+const node=(n,l)=>{
+  if(!n.kids)return `<div class="node ev" tabindex="-1" data-t="${n.t}"><span class="yr">${I(n.k)}${n.y}</span><span class="tx">${n.t}${n.d?`<small>${n.d}</small>`:''}</span></div>`;
+  if(l===0)return `<button type="button" class="node n0" aria-expanded="true"><span class="pm">−</span>${n.t}<small>${n.s}</small></button>`;
+  return `<button type="button" class="node ${l===1?'n1':'n2'}" aria-expanded="true"><span class="pm">−</span>${n.t}${n.key?'<br><span class="star">trọng tâm</span>':''}</button>`;
+};
+const R=(n,l)=>`<div class="t">${node(n,l)}${n.kids?`<div class="kids">${n.kids.map(k=>R(k,l+1)).join('')}</div>`:''}</div>`;
+document.getElementById('chapters').innerHTML=CH.map(c=>`<section class="ch" id="${c.id}" style="--c:var(${c.c})"><div class="chh"><h2>${c.t}. ${c.s}</h2><p>${c.lead}</p></div><div class="tree"><svg aria-hidden="true"></svg>${R(c,0)}</div></section>`).join('');
+
+/* timeline: labels placed in rows so none overlap */
+/* thang thời gian không đều: 1918–45 dày sự kiện nên rộng; sau 1945 nén lại; 1970–88 không có sự kiện trong bài → ngắt quãng */
+const SEG=[[1918,1945,1],[1945,1970,.5],[1970,1988,0],[1988,1992,.6]],BRK=40,L0=72,R0=12;
+const scaleX=W=>{const u=(W-L0-R0-BRK)/SEG.reduce((t,[a,b,k])=>t+(b-a)*k,0);
+  return y=>{let x=L0;for(const [a,b,k] of SEG){const w=k?(b-a)*k*u:BRK;if(y<=b)return x+Math.max(0,y-a)/(b-a)*w;x+=w;}return x;};};
+const TW=[['org',1922,'Liên Xô thành lập','Liên Xô thành lập'],['econ',1929,'Đại khủng hoảng','Đại khủng hoảng kinh tế thế giới'],['org',1933,'Phát xít Đức cầm quyền','Hitler lên cầm quyền ở Đức'],['war',1939,'Thế chiến II bùng nổ','Đức tấn công Ba Lan'],['war',1945,'Thế chiến II kết thúc','Nhật đầu hàng'],['doc',1947,'Chiến tranh lạnh bắt đầu','Học thuyết Truman'],['sci',1957,'Vệ tinh nhân tạo đầu tiên','Vệ tinh nhân tạo đầu tiên'],['sci',1961,'Gagarin bay vào vũ trụ','Gagarin bay vào vũ trụ'],['war',1962,'Khủng hoảng Cuba','Khủng hoảng tên lửa Cuba'],['sci',1969,'Người lên Mặt Trăng','Mỹ đưa người lên Mặt Trăng'],['meet',1989,'Malta: hết chiến tranh lạnh','Gặp gỡ Xô – Mỹ ở Malta'],['org',1991,'Liên Xô tan rã','Liên Xô tan rã']];
+const TV=[['econ',1919,'Tẩy chay tư sản Hoa kiều','Tẩy chay tư sản Hoa kiều'],['org',1923,'Tâm tâm xã','Tâm tâm xã ở Quảng Châu'],['move',1925,'Bãi công Ba Son','Bãi công Ba Son'],['org',1927,'Việt Nam Quốc dân Đảng','Việt Nam Quốc dân Đảng'],['org',1928,'Tân Việt cách mạng Đảng','Tân Việt cách mạng Đảng'],['war',1930,'Khởi nghĩa Yên Bái','Khởi nghĩa Yên Bái'],['move',1936,'Phong trào dân chủ','Phong trào dân chủ'],['war',1940,'Khởi nghĩa Bắc Sơn, Nam Kì','Khởi nghĩa Bắc Sơn, Nam Kì'],['move',1945,'Tổng khởi nghĩa – CMT8','Tổng khởi nghĩa – CMT8']];
+/* sự kiện chung Việt Nam – Nguyễn Ái Quốc: nhãn nằm giữa 2 dòng */
+const TS=[['org',1925,'Hội VN Cách mạng Thanh niên','Hội VN Cách mạng Thanh niên'],['org',1930,'Đảng Cộng sản VN ra đời','Hội nghị hợp nhất ở Hương Cảng'],['org',1941,'Mặt trận Việt Minh','Mặt trận Việt Minh'],['war',1944,'Đội VN Tuyên truyền Giải phóng quân','Đội VN Tuyên truyền Giải phóng quân'],['doc',1945,'Tuyên ngôn độc lập','Tuyên ngôn độc lập']];
+const TN=[['doc',1919,'Yêu sách gửi Versailles','Gửi Yêu sách của nhân dân An Nam'],['doc',1920,'Đọc Luận cương của Lenin','Đọc Luận cương của Lenin'],['meet',1920,'Đại hội Tours','Đại hội Tours'],['org',1941,'Về nước lãnh đạo cách mạng','Nguyễn Ái Quốc về nước']];
+const tl=document.getElementById('tl');
+const COL={w:y=>y>1945?'--green':'--red',v:()=>'--blue',s:()=>'--naq',n:()=>'--naq'};
+const lab=([k,y,t,g],gr)=>`<button type="button" class="ms" data-go="${g}" aria-label="${y}: ${t}" aria-describedby="tip"><b style="color:var(${COL[gr](y)})">${I(k)}${y}</b></button>`;
+const GROUPS=[['w',TW],['v',TV],['s',TS],['n',TN]];
+/* giai đoạn: chữ mờ dưới dòng, không chồng lấn nhau */
+const PER={w:[[1929,1933,'Đại khủng hoảng kinh tế'],[1939,1945,'Chiến tranh thế giới thứ hai'],[1947,1989,'Chiến tranh lạnh']],
+  v:[[1919,1929,'Pháp khai thác thuộc địa lần hai'],[1930,1945,'Đảng lãnh đạo đấu tranh giành chính quyền']],
+  n:[[1919,1941,'Hoạt động ở nước ngoài'],[1941,1945,'Về nước lãnh đạo cách mạng',1]]};
+tl.innerHTML=GROUPS.map(([g,L])=>L.map(a=>lab(a,g)).join('')).join('')
+  +['w','v','n'].map(g=>PER[g].map(([a,b,t,o])=>`<div class="per" data-g="${g}">${t} <span>${a}–${o?'…':String(b).slice(2)}</span></div>`).join('')).join('');
+const layout=()=>{
+  const W=tl.clientWidth;if(!W)return;
+  const X=scaleX(W), RH=30, GAP=12, LH=22;
+  const els=[...tl.querySelectorAll('.ms')];let off=0;
+  const P={},N={};
+  GROUPS.forEach(([g,L])=>{const rows=[];P[g]=L.map((a,i)=>{
+    const el=els[off+i],w=el.offsetWidth,x=X(a[1]),left=Math.max(0,Math.min(W-w,x-w/2));
+    let r=rows.findIndex(e=>e+GAP<=left);if(r<0){r=rows.length;rows.push(0)}rows[r]=left+w;
+    return {el,x,left,r,y:a[1]};});off+=L.length;N[g]=rows.length;});
+  const PR={},PH=18;
+  ['w','v','n'].forEach(g=>{const rows=[];PR[g]=[...tl.querySelectorAll(`.per[data-g="${g}"]`)].map((el,i)=>{
+    const [a,b,,o]=PER[g][i],w=el.offsetWidth,left=Math.max(0,Math.min(W-w,o?X(a):(X(a)+X(b))/2-w/2));
+    let r=rows.findIndex(e=>e+8<=left);if(r<0){r=rows.length;rows.push(0)}rows[r]=left+w;return {el,left,r};});N['p'+g]=rows.length;});
+  const ticks=4,top=ticks+26,barW=top+N.w*RH+8,pwTop=barW+20,vTop=pwTop+N.pw*PH+14,barV=vTop+N.v*RH+8,pvTop=barV+16,sTop=pvTop+N.pv*PH+8,barN=sTop+N.s*RH+8,pnTop=barN+16,nTop=pnTop+N.pn*PH+8,H=nTop+N.n*RH+6;
+  tl.style.height=H+'px';
+  let h='';
+  const bar=(a,b,y,c,href)=>`<a class="bar" href="${href}" aria-label="Xem chương" style="top:${y}px;left:${X(a)}px;width:${X(b)-X(a)}px;background:var(${c})"></a>`;
+  h+=bar(1918,1945,barW,'--red','#c1')+bar(1945,1970,barW,'--green','#c3')+bar(1988,1991,barW,'--green','#c3')+`<div class="brk" style="top:${barW-5}px;left:${X(1970)}px;width:${X(1988)-X(1970)}px" title="1970–1988: không có sự kiện trong bài"><span>//</span></div>`+bar(1918,1945,barV,'--blue','#c2')+bar(1918,1945,barN,'--naq','#c2');
+  const lane=(t,y)=>`<div class="lane" style="top:${y+5}px;left:${X(1918)-10}px">${t}</div>`;
+  h+=lane('<span class="li" aria-hidden="true">🌎</span><small>Thế giới</small>',barW)+lane('<span class="li" aria-hidden="true">🇻🇳</span><small>Việt Nam</small>',barV)+lane('<span class="li" aria-hidden="true">👨</span><small>Nguyễn<br>Ái Quốc</small>',barN);
+  for(const y of [1920,1930,1940,1950,1960,1970,1990])h+=`<div class="tick" style="left:${X(y)}px;top:${ticks}px">${y}</div><div class="grid" style="left:${X(y)}px;top:${ticks+18}px;height:${H-ticks-18}px"></div>`;
+  const stem=(x,a,b)=>`<div class="stem" style="left:${x}px;top:${a}px;height:${Math.max(0,b-a)}px"></div>`;
+  const dot=(x,y,c)=>`<div class="dot" style="left:${x}px;top:${y+5}px;border-color:var(${c})"></div>`;
+  const put=(p,ly)=>{p.el.style.cssText=`left:${p.left}px;top:${ly}px`;};
+  P.w.forEach(p=>{const ly=top+(N.w-1-p.r)*RH;put(p,ly);h+=stem(p.x,ly+LH,barW+5)+dot(p.x,barW,COL.w(p.y));});
+  P.v.forEach(p=>{const ly=vTop+(N.v-1-p.r)*RH;put(p,ly);h+=stem(p.x,ly+LH,barV+5)+dot(p.x,barV,'--blue');});
+  P.s.forEach(p=>{const ly=sTop+p.r*RH;put(p,ly);h+=stem(p.x,barV+5,ly)+stem(p.x,ly+LH,barN+5)+dot(p.x,barV,'--blue')+dot(p.x,barN,'--naq');});
+  P.n.forEach(p=>{const ly=nTop+p.r*RH;put(p,ly);h+=stem(p.x,barN+5,ly)+dot(p.x,barN,'--naq');});
+  PR.w.forEach(p=>p.el.style.cssText=`left:${p.left}px;top:${pwTop+p.r*PH}px`);
+  PR.v.forEach(p=>p.el.style.cssText=`left:${p.left}px;top:${pvTop+p.r*PH}px`);
+  PR.n.forEach(p=>p.el.style.cssText=`left:${p.left}px;top:${pnTop+p.r*PH}px`);
+  tl.querySelectorAll('.bar,.brk,.tick,.grid,.stem,.dot,.lane').forEach(e=>e.remove());
+  tl.insertAdjacentHTML('afterbegin',h);
+};
+
+/* connectors */
+const draw=()=>document.querySelectorAll('.tree').forEach(tr=>{
+  const svg=tr.querySelector(':scope>svg');
+  if(getComputedStyle(svg).display==='none')return;
+  const b=tr.getBoundingClientRect(),c=getComputedStyle(tr.closest('.ch')).getPropertyValue('--c');
+  let out='';
+  tr.querySelectorAll('.t').forEach(t=>{
+    const p=t.querySelector(':scope>.node');if(!p||t.classList.contains('shut'))return;
+    const pr=p.getBoundingClientRect(),lvl=p.classList.contains('n0')?0:p.classList.contains('n1')?1:2;
+    t.querySelectorAll(':scope>.kids>.t>.node').forEach(k=>{
+      const kr=k.getBoundingClientRect();
+      const x1=pr.right-b.left,y1=pr.top+pr.height/2-b.top,x2=kr.left-b.left,y2=kr.top+kr.height/2-b.top,m=(x1+x2)/2;
+      out+=`<path d="M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}" fill="none" stroke="${c}" stroke-width="${[4,2.5,1.8][lvl]}" stroke-opacity="${[1,.8,.55][lvl]}" stroke-linecap="round"/>`;
+    });
+  });
+  svg.innerHTML=out;
+});
+const all=()=>{layout();draw();};
+const ro=new ResizeObserver(all);ro.observe(document.getElementById('chapters'));ro.observe(tl);
+document.getElementById('chapters').addEventListener('click',e=>{
+  const btn=e.target.closest('.n0,.n1,.n2');if(!btn)return;
+  const t=btn.parentElement;
+  if(t.classList.contains('shut')){
+    /* "+": mở 1 cấp, các nhánh con vẫn đóng */
+    setT(t,false);
+    t.querySelectorAll(':scope>.kids>.t').forEach(k=>{if(k.querySelector(':scope>.kids'))setT(k,true);});
+  }else{
+    /* "−": đóng nhánh này và mọi cấp bên dưới */
+    setT(t,true);
+    t.querySelectorAll('.t').forEach(k=>{if(k.querySelector(':scope>.kids'))setT(k,true);});
+  }
+  draw();
+});
+const setT=(t,shut)=>{
+  t.classList.toggle('shut',shut);
+  const b=t.querySelector(':scope>.node');
+  b.setAttribute('aria-expanded',String(!shut));b.querySelector('.pm').textContent=shut?'+':'−';
+};
+const setAll=shut=>{
+  document.querySelectorAll('#chapters .t').forEach(t=>{
+    if(!t.querySelector(':scope>.kids'))return;
+    setT(t,t.querySelector(':scope>.n0')?false:shut);
+  });
+  draw();
+};
+setAll(true);
+/* hover card */
+const IDX={};
+const walk=(n,path,c)=>{if(!n.kids){IDX[n.t]={...n,path,c};return;}n.kids.forEach(k=>walk(k,[...path,n.s?n.t:n.t.split('. ')[0]],c));};
+CH.forEach(c=>walk(c,[],c.c));
+const tip=document.getElementById('tip');
+const showTip=b=>{
+  const e=IDX[b.dataset.go];if(!e)return;
+  tip.style.setProperty('--c',`var(${e.c})`);
+  tip.innerHTML=`<div class="th"><span class="yr" style="--c:var(${e.c})">${I(e.k)}${e.y}</span><span class="cat">${CAT[e.k]}</span></div><strong>${e.t}</strong>`;
+  tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2)),y=r.top-h-10;
+  if(y<8)y=r.bottom+10;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+};
+const hideTip=()=>{tip.hidden=true;};
+tl.addEventListener('mouseover',e=>{const b=e.target.closest('.ms');if(b)showTip(b);});
+tl.addEventListener('mouseout',e=>{const b=e.target.closest('.ms');if(b&&!b.contains(e.relatedTarget))hideTip();});
+tl.addEventListener('focusin',e=>{const b=e.target.closest('.ms');if(b)showTip(b);});
+tl.addEventListener('focusout',hideTip);
+/* liên kết giữa các sự kiện: c = nguyên nhân → kết quả, p = mở đầu ↔ kết thúc, s = cùng chuỗi */
+const REL=[
+ ['p','Liên Xô thành lập','Liên Xô tan rã'],['p','Đức tấn công Ba Lan','Nhật đầu hàng'],['p','Học thuyết Truman','Gặp gỡ Xô – Mỹ ở Malta'],
+ ['c','Đại khủng hoảng kinh tế thế giới','Hitler lên cầm quyền ở Đức'],['c','Hitler lên cầm quyền ở Đức','Đức tấn công Ba Lan'],
+ ['c','Nhật đầu hàng','Học thuyết Truman'],['c','Gặp gỡ Xô – Mỹ ở Malta','Liên Xô tan rã'],
+ ['c','Hitler lên cầm quyền ở Đức','Phong trào dân chủ'],['c','Đức tấn công Ba Lan','Khởi nghĩa Bắc Sơn, Nam Kì'],['c','Nhật đầu hàng','Tổng khởi nghĩa – CMT8'],
+ ['c','Tâm tâm xã ở Quảng Châu','Hội VN Cách mạng Thanh niên'],['c','Việt Nam Quốc dân Đảng','Khởi nghĩa Yên Bái'],
+ ['c','Hội VN Cách mạng Thanh niên','Hội nghị hợp nhất ở Hương Cảng'],['c','Tân Việt cách mạng Đảng','Hội nghị hợp nhất ở Hương Cảng'],
+ ['c','Phong trào dân chủ','Tổng khởi nghĩa – CMT8'],['c','Khởi nghĩa Bắc Sơn, Nam Kì','Đội VN Tuyên truyền Giải phóng quân'],
+ ['c','Nguyễn Ái Quốc về nước','Mặt trận Việt Minh'],['c','Mặt trận Việt Minh','Tổng khởi nghĩa – CMT8'],['c','Đội VN Tuyên truyền Giải phóng quân','Tổng khởi nghĩa – CMT8'],
+ ['c','Tổng khởi nghĩa – CMT8','Tuyên ngôn độc lập'],
+ ['s','Vệ tinh nhân tạo đầu tiên','Gagarin bay vào vũ trụ'],['s','Gagarin bay vào vũ trụ','Mỹ đưa người lên Mặt Trăng'],
+ ['s','Gửi Yêu sách của nhân dân An Nam','Đọc Luận cương của Lenin'],['s','Đọc Luận cương của Lenin','Đại hội Tours'],['s','Đại hội Tours','Hội VN Cách mạng Thanh niên']];
+/* giải thích ngắn cho các liên kết đáng chú ý (để trống = chỉ là thông tin) */
+const WHY={
+ 'Đại khủng hoảng kinh tế thế giới|Hitler lên cầm quyền ở Đức':'Thất nghiệp, đói kém tràn lan; giới cầm quyền Đức chọn con đường phát xít để thoát khủng hoảng.',
+ 'Hitler lên cầm quyền ở Đức|Đức tấn công Ba Lan':'Đức phát xít chạy đua vũ trang, gây chiến để chia lại thế giới.',
+ 'Nhật đầu hàng|Học thuyết Truman':'Kẻ thù chung là phát xít không còn; Mỹ và Liên Xô chuyển từ đồng minh sang đối đầu.',
+ 'Gặp gỡ Xô – Mỹ ở Malta|Liên Xô tan rã':'Chiến tranh lạnh khép lại khi Liên Xô đã khủng hoảng sâu sắc; hai năm sau Liên Xô tan rã.',
+ 'Hitler lên cầm quyền ở Đức|Phong trào dân chủ':'Trước nguy cơ phát xít, Quốc tế Cộng sản chủ trương lập mặt trận chống phát xít; Đảng chuyển sang đấu tranh công khai đòi dân chủ, dân sinh.',
+ 'Đức tấn công Ba Lan|Khởi nghĩa Bắc Sơn, Nam Kì':'Chiến tranh lan tới Đông Dương: Nhật vào Đông Dương (9/1940), Pháp suy yếu, tạo cơ hội nổi dậy.',
+ 'Nhật đầu hàng|Tổng khởi nghĩa – CMT8':'Quân Nhật mất tinh thần, quân Đồng minh chưa vào: “thời cơ ngàn năm có một” để giành chính quyền.',
+ 'Tâm tâm xã ở Quảng Châu|Hội VN Cách mạng Thanh niên':'Các thành viên ưu tú của Tâm tâm xã trở thành lớp hội viên đầu tiên của Hội.',
+ 'Việt Nam Quốc dân Đảng|Khởi nghĩa Yên Bái':'Bị khủng bố sau vụ ám sát Bazin, Quốc dân Đảng khởi nghĩa khi chưa đủ lực lượng, với tinh thần “không thành công cũng thành nhân”.',
+ 'Hội VN Cách mạng Thanh niên|Hội nghị hợp nhất ở Hương Cảng':'Năm 1929 Hội phân hoá thành Đông Dương Cộng sản Đảng và An Nam Cộng sản Đảng; hai tổ chức này được hợp nhất đầu năm 1930.',
+ 'Tân Việt cách mạng Đảng|Hội nghị hợp nhất ở Hương Cảng':'Bộ phận tiên tiến của Tân Việt lập Đông Dương Cộng sản liên đoàn (1929), sau đó gia nhập Đảng.',
+ 'Phong trào dân chủ|Tổng khởi nghĩa – CMT8':'Một “cuộc diễn tập”: Đảng và quần chúng tích luỹ kinh nghiệm tổ chức, lãnh đạo đấu tranh.',
+ 'Khởi nghĩa Bắc Sơn, Nam Kì|Đội VN Tuyên truyền Giải phóng quân':'Du kích Bắc Sơn phát triển thành Cứu quốc quân, tháng 5/1945 hợp nhất với Đội thành Việt Nam Giải phóng quân.',
+ 'Nguyễn Ái Quốc về nước|Mặt trận Việt Minh':'Người chủ trì Hội nghị Trung ương 8 ở Pác Bó, quyết định lập Mặt trận Việt Minh.',
+ 'Mặt trận Việt Minh|Tổng khởi nghĩa – CMT8':'Việt Minh xây dựng lực lượng chính trị quần chúng khắp nơi, lực lượng chủ yếu của Tổng khởi nghĩa.',
+ 'Đội VN Tuyên truyền Giải phóng quân|Tổng khởi nghĩa – CMT8':'Phát triển thành Việt Nam Giải phóng quân, lực lượng vũ trang nòng cốt hỗ trợ quần chúng giành chính quyền.',
+ 'Tổng khởi nghĩa – CMT8|Tuyên ngôn độc lập':'Giành chính quyền trong cả nước trong khoảng hai tuần, rồi tuyên bố độc lập.',
+ 'Vệ tinh nhân tạo đầu tiên|Gagarin bay vào vũ trụ':'Chạy đua vũ trụ Xô – Mỹ, một mặt trận của Chiến tranh lạnh.',
+ 'Gagarin bay vào vũ trụ|Mỹ đưa người lên Mặt Trăng':'Mỹ dồn sức đáp trả và vượt lên trong cuộc chạy đua vũ trụ.',
+ 'Gửi Yêu sách của nhân dân An Nam|Đọc Luận cương của Lenin':'Yêu sách bị phớt lờ: Người nhận ra muốn được giải phóng phải dựa vào sức mình.',
+ 'Đọc Luận cương của Lenin|Đại hội Tours':'Tìm thấy con đường cứu nước trong Luận cương nên Người bỏ phiếu tán thành Quốc tế Cộng sản.',
+ 'Đại hội Tours|Hội VN Cách mạng Thanh niên':'Trở thành người cộng sản, Người chuẩn bị về tổ chức: lập Hội để truyền bá chủ nghĩa Marx – Lenin.'};
+const yearOf=t=>{const m=String(IDX[t]?.y||'').match(/\d{4}/g);return m?+m[m.length-1]:0;};
+const relOf=t=>REL.filter(r=>r[1]===t||r[2]===t).map(([k,a,z])=>{
+  const other=a===t?z:a,out=a===t;
+  const rk=k==='c'?(out?'Dẫn tới':'Bắt nguồn từ'):k==='p'?(yearOf(other)>yearOf(t)?'Kết thúc':'Mở đầu'):(out?'Tiếp theo':'Trước đó');
+  return {other,rk,why:WHY[a+'|'+z]||''};});
+const INFO={"Nội chiến, chống thù trong giặc ngoài": "Quân Bạch vệ trong nước cùng quân can thiệp của 14 nước đế quốc tấn công nước Nga Xô viết; Hồng quân đánh bại, bảo vệ được chính quyền Xô viết.", "Chính sách kinh tế mới (NEP)": "Thay trưng thu lương thực bằng thuế lương thực, cho tự do buôn bán, khuyến khích tư bản nước ngoài đầu tư; Nhà nước vẫn nắm các ngành then chốt.", "Liên Xô thành lập": "Liên bang Cộng hoà xã hội chủ nghĩa Xô viết, ban đầu gồm Nga, Ukraine, Byelorussia và Ngoại Kavkaz.", "Công nghiệp hoá, tập thể hoá nông nghiệp": "Ưu tiên công nghiệp nặng, đưa nông dân vào nông trang tập thể; đến 1937 sản lượng công nghiệp đứng đầu châu Âu, thứ hai thế giới.", "Châu Âu khủng hoảng, cao trào cách mạng": "Chiến tranh để lại tàn phá nặng nề; phong trào công nhân dâng cao, nhiều đảng cộng sản ra đời.", "Quốc tế Cộng sản thành lập": "Do Lenin sáng lập tại Moscow, lãnh đạo phong trào cộng sản và công nhân quốc tế.", "Đại khủng hoảng kinh tế thế giới": "Sản xuất ồ ạt, “cung vượt quá cầu”; hàng chục triệu người thất nghiệp, sản xuất đình đốn kéo dài.", "Hitler lên cầm quyền ở Đức": "Tháng 1/1933 Hitler làm Thủ tướng, lập chế độ độc tài phát xít và chạy đua vũ trang.", "Mỹ: Chính sách mới của Roosevelt": "Nhà nước can thiệp vào kinh tế: giải quyết thất nghiệp, phục hồi sản xuất, điều tiết ngân hàng.", "Trung Quốc: phong trào Ngũ tứ": "Ngày 4/5/1919 học sinh, sinh viên Bắc Kinh biểu tình chống đế quốc, sau lan sang công nhân; mở đầu cách mạng dân chủ mới.", "Đảng Cộng sản Trung Quốc ra đời": "Thành lập tháng 7/1921, lãnh đạo nhân dân Trung Quốc chống đế quốc và phong kiến.", "Ấn Độ: Gandhi, Đảng Quốc đại": "Đảng Quốc đại do Mahatma Gandhi lãnh đạo, chủ trương bất bạo động, bất hợp tác với thực dân Anh.", "Đông Nam Á: nhiều đảng cộng sản ra đời": "Ví dụ Indonesia (1920), Việt Nam, Mã Lai, Xiêm (1930); phong trào độc lập mang thêm khuynh hướng vô sản.", "Nhật quân phiệt hoá, xâm lược Trung Quốc": "Để thoát khủng hoảng, Nhật quân phiệt hoá bộ máy nhà nước, gây chiến tranh xâm lược, trở thành lò lửa chiến tranh ở châu Á.", "Đức tấn công Ba Lan": "Hai ngày sau (3/9/1939) Anh, Pháp tuyên chiến với Đức; Chiến tranh thế giới thứ hai bắt đầu.", "Đức tấn công Liên Xô": "Đức bất ngờ tấn công với lực lượng lớn; nhân dân Liên Xô bước vào cuộc chiến tranh giữ nước vĩ đại.", "Nhật tấn công Trân Châu Cảng": "Ngày 7/12/1941 Nhật bất ngờ đánh căn cứ hải quân Mỹ ở Hawaii; chiến tranh lan ra Thái Bình Dương.", "Chiến thắng Stalingrad": "Hồng quân bao vây, tiêu diệt đạo quân Đức; từ đây Liên Xô và Đồng minh chuyển sang phản công.", "Đức đầu hàng": "Hồng quân đánh chiếm Berlin; ngày 8–9/5/1945 Đức kí văn kiện đầu hàng không điều kiện, chiến tranh ở châu Âu kết thúc.", "Nhật đầu hàng": "Sau khi Mỹ ném bom nguyên tử xuống Hiroshima, Nagasaki và Liên Xô đánh tan đạo quân Quan Đông, Nhật đầu hàng không điều kiện.", "Hội những người yêu nước VN tại Pháp": "Tập hợp Việt kiều yêu nước, viết sách báo tố cáo chế độ thực dân, phong kiến, khơi dậy tinh thần dân tộc.", "Tâm tâm xã ở Quảng Châu": "Tổ chức của thanh niên yêu nước Việt Nam ở Trung Quốc, nhằm khôi phục quyền làm người cho dân tộc.", "Mưu sát Toàn quyền Merlin": "Phạm Hồng Thái ném bom ở Sa Diện (Quảng Châu); việc không thành, anh hi sinh nhưng gây tiếng vang lớn.", "Tẩy chay tư sản Hoa kiều": "Tư sản dân tộc vận động người Việt mua hàng của người Việt, chống sự chèn ép của tư sản Hoa kiều.", "Chống độc quyền cảng Sài Gòn; Đảng Lập hiến": "Tư sản chống tư sản Pháp độc quyền cảng Sài Gòn; Đảng Lập hiến đòi một số quyền lợi nhưng dễ thoả hiệp với Pháp.", "Nhà xuất bản, báo tiến bộ": "Trí thức tiểu tư sản dùng báo chí, sách để truyền bá tư tưởng dân tộc, dân chủ.", "Đòi thả Phan Bội Châu; tang Phan Châu Trinh": "Phong trào đòi ân xá Phan Bội Châu và để tang Phan Châu Trinh lan rộng cả nước, thức tỉnh lòng yêu nước.", "Bãi công Charner, thợ nhuộm Chợ Lớn": "Công nhân bãi công đòi tăng lương, giảm giờ làm; đấu tranh còn tự phát, chủ yếu vì quyền lợi kinh tế.", "Bãi công Ba Son": "Công nhân xưởng Ba Son (Sài Gòn) bãi công, không sửa tàu Michelet chở lính Pháp sang đàn áp cách mạng Trung Quốc.", "Hội VN Cách mạng Thanh niên": "Thành lập ở Quảng Châu, báo Thanh niên là cơ quan ngôn luận; mở lớp huấn luyện cán bộ, đưa chủ nghĩa Marx – Lenin về nước.", "Việt Nam Quốc dân Đảng": "Thành lập 12/1927 ở Hà Nội; mục tiêu đánh đuổi giặc Pháp, lập dân quyền theo khuynh hướng dân chủ tư sản.", "Tân Việt cách mạng Đảng": "Gồm trí thức, thanh niên tiểu tư sản, hoạt động chủ yếu ở Trung Kì; nội bộ phân hoá giữa hai khuynh hướng.", "Khởi nghĩa Yên Bái": "Nổ ra đêm 9/2/1930 ở Yên Bái và một số nơi; bị đàn áp, Nguyễn Thái Học cùng nhiều đồng chí bị xử tử.", "Gửi Yêu sách của nhân dân An Nam": "Bản yêu sách 8 điểm đòi quyền tự do, dân chủ, bình đẳng cho nhân dân An Nam, kí tên Nguyễn Ái Quốc.", "Đọc Luận cương của Lenin": "Đọc “Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và thuộc địa” trên báo Nhân đạo; khẳng định con đường cách mạng vô sản.", "Đại hội Tours": "Đại hội Đảng Xã hội Pháp; Người tham gia sáng lập Đảng Cộng sản Pháp, trở thành người cộng sản Việt Nam đầu tiên.", "Ba tổ chức cộng sản ra đời": "Đông Dương Cộng sản Đảng (6/1929), An Nam Cộng sản Đảng (8/1929), Đông Dương Cộng sản liên đoàn (9/1929); hoạt động riêng rẽ, tranh giành ảnh hưởng.", "Hội nghị hợp nhất ở Hương Cảng": "Họp từ 6/1 đến 8/2/1930; thông qua Chính cương, Sách lược vắn tắt do Nguyễn Ái Quốc soạn, cương lĩnh chính trị đầu tiên của Đảng.", "Phong trào cách mạng": "Bùng nổ khi khủng hoảng kinh tế đè nặng và Đảng vừa ra đời; ở Nghệ An, Hà Tĩnh nông dân lập chính quyền Xô viết ở nhiều làng xã.", "Luận cương chính trị (Trần Phú)": "Hội nghị Trung ương lần thứ nhất (10/1930) thông qua Luận cương; Trần Phú được bầu làm Tổng Bí thư.", "Phong trào dân chủ": "Đấu tranh công khai, hợp pháp đòi tự do, dân sinh, dân chủ, cơm áo, hoà bình; lập Mặt trận Dân chủ Đông Dương.", "Nhật vào Đông Dương": "Pháp nhượng bộ, cùng Nhật thống trị và bóc lột; nhân dân chịu cảnh “một cổ hai tròng”.", "Khởi nghĩa Bắc Sơn, Nam Kì": "Bắc Sơn: nhân dân nổi dậy khi quân Pháp thua chạy, lập đội du kích. Nam Kì: khởi nghĩa ở nhiều tỉnh, lần đầu xuất hiện lá cờ đỏ sao vàng.", "Nguyễn Ái Quốc về nước": "Ngày 28/1/1941 Người về Pác Bó (Cao Bằng), sau 30 năm hoạt động ở nước ngoài.", "Mặt trận Việt Minh": "Thành lập 19/5/1941; đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, tập hợp các hội Cứu quốc.", "Đội VN Tuyên truyền Giải phóng quân": "Thành lập 22/12/1944 ở Cao Bằng, 34 chiến sĩ do Võ Nguyên Giáp phụ trách; thắng ngay hai trận Phai Khắt, Nà Ngần.", "Nhật đảo chính Pháp": "Đêm 9/3/1945 Nhật lật đổ Pháp; Đảng ra chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”.", "Tổng khởi nghĩa – CMT8": "Ủy ban Khởi nghĩa ra Quân lệnh số 1; Quốc dân Đại hội Tân Trào (16/8) tán thành Tổng khởi nghĩa và lập Ủy ban Dân tộc giải phóng.", "Tuyên ngôn độc lập": "Khẳng định quyền độc lập, tự do của dân tộc Việt Nam trước toàn thế giới.", "Học thuyết Truman": "Tổng thống Mỹ đề nghị viện trợ cho Hy Lạp, Thổ Nhĩ Kì để “ngăn chặn chủ nghĩa cộng sản”.", "Kế hoạch Marshall ⇄ SEV": "Viện trợ Mỹ giúp Tây Âu phục hồi và gắn Tây Âu vào phe Mỹ; Liên Xô cùng Đông Âu lập SEV để hợp tác kinh tế.", "NATO ⇄ Hiệp ước Warsaw": "NATO (4/1949) là liên minh quân sự do Mỹ đứng đầu; Liên Xô và Đông Âu lập khối Warsaw (5/1955) để đối trọng.", "Liên Xô phá độc quyền hạt nhân của Mỹ": "Liên Xô thử thành công bom nguyên tử (8/1949); cuộc chạy đua vũ khí hạt nhân bắt đầu.", "Nước Đức chia đôi": "Hai nhà nước đối lập trên đất Đức; năm 1961 Bức tường Berlin được dựng lên, thành biểu tượng của Chiến tranh lạnh.", "Chiến tranh Triều Tiên": "Bán đảo bị chia ở vĩ tuyến 38; hiệp định đình chiến (7/1953) giữ nguyên tình trạng chia cắt.", "Khủng hoảng tên lửa Cuba": "Liên Xô đặt tên lửa hạt nhân ở Cuba, Mỹ phong toả biển; thế giới đứng trước nguy cơ chiến tranh hạt nhân cho tới khi hai bên thoả hiệp.", "Mỹ xâm lược Việt Nam": "Mỹ thay Pháp, dựng chính quyền Sài Gòn, gây chiến tranh ở miền Nam và đánh phá miền Bắc; kết thúc bằng thắng lợi của Việt Nam năm 1975.", "Gặp gỡ Xô – Mỹ ở Malta": "Tổng thống Mỹ George H. W. Bush và lãnh đạo Liên Xô Mikhail Gorbachev gặp nhau trên đảo Malta (Địa Trung Hải).", "Đông Âu: nhà nước dân chủ nhân dân": "Hồng quân truy kích phát xít, nhân dân nổi dậy giành chính quyền ở Ba Lan, Tiệp Khắc, Hungary, Bulgaria…", "Liên Xô khôi phục kinh tế": "Hoàn thành kế hoạch 5 năm (1946–1950) trước thời hạn; năm 1949 chế tạo thành công bom nguyên tử.", "Vệ tinh nhân tạo đầu tiên": "Ngày 4/10/1957 Liên Xô phóng vệ tinh Sputnik, vệ tinh nhân tạo đầu tiên của loài người.", "Gagarin bay vào vũ trụ": "Ngày 12/4/1961 Yuri Gagarin bay vòng quanh Trái Đất trên tàu Phương Đông.", "Trì trệ, khủng hoảng": "Kinh tế tăng trưởng chậm, đời sống khó khăn, khoa học – kĩ thuật tụt hậu; bộ máy quan liêu, thiếu dân chủ.", "Liên Xô cải tổ": "Mikhail Gorbachev tiến hành cải tổ nhưng thiếu đường lối đúng, khủng hoảng càng trầm trọng.", "Chế độ XHCN ở Đông Âu sụp đổ": "Khủng hoảng chính trị lan rộng, các đảng cộng sản mất quyền lãnh đạo; tháng 11/1989 Bức tường Berlin sụp đổ.", "Liên Xô tan rã": "Ngày 25/12/1991 Gorbachev từ chức, cờ Liên Xô hạ xuống trên điện Kremlin; Liên Xô chấm dứt sau 69 năm tồn tại.", "Mỹ: kinh tế số 1 thế giới": "Những năm đầu sau chiến tranh, Mỹ chiếm hơn một nửa sản lượng công nghiệp thế giới và khoảng 3/4 dự trữ vàng.", "Mỹ đưa người lên Mặt Trăng": "Ngày 20/7/1969 Neil Armstrong là người đầu tiên đặt chân lên Mặt Trăng.", "Dân chủ ⇄ Cộng hoà thay nhau cầm quyền": "Hai đảng thay nhau làm tổng thống; đối nội duy trì chế độ tư bản, đối ngoại theo đuổi chiến lược toàn cầu chống cộng sản.", "Tây Âu phục hồi nhờ Marshall": "Nhờ viện trợ Mỹ, khoảng năm 1950 kinh tế Tây Âu phục hồi; sau đó phát triển nhanh.", "Cộng đồng kinh tế châu Âu (EEC)": "Pháp, Tây Đức, Italy, Bỉ, Hà Lan, Luxembourg kí Hiệp ước Rome lập EEC, tiền thân của Liên minh châu Âu (EU)."};
+document.querySelectorAll('#chapters .ev').forEach(ev=>{
+  const L=relOf(ev.dataset.t),info=INFO[ev.dataset.t];if(!L.length&&!info)return;
+  const id='rp'+Math.random().toString(36).slice(2,8);
+  ev.insertAdjacentHTML('beforeend',`<button type="button" class="more" aria-expanded="false" aria-controls="${id}" title="Xem chi tiết"><svg class="ic"><use href="#i-info"/></svg>${L.length?`<span class="cnt"><svg class="ic"><use href="#i-link"/></svg>${L.length}</span>`:''}</button>`);
+  ev.querySelector('.tx').insertAdjacentHTML('beforeend',`<div class="det" id="${id}" hidden>${info?`<p class="info">${info}</p>`:''}${L.length?`<ul class="relp">${L.map(r=>{const e=IDX[r.other];return `<li><span class="rk">${r.rk}</span><button type="button" class="go" data-go="${r.other}"><span class="yr">${I(e.k)}${e.y}</span><span class="gt">${r.other}</span></button>${r.why?`<span class="why">${r.why}</span>`:''}</li>`;}).join('')}</ul>`:''}</div>`);
+});
+document.getElementById('chapters').addEventListener('click',e=>{
+  const m=e.target.closest('.more');
+  if(m){const ul=document.getElementById(m.getAttribute('aria-controls')),open=ul.hidden;ul.hidden=!open;m.setAttribute('aria-expanded',String(open));draw();return;}
+  const g=e.target.closest('.go');if(g)goTo(g.dataset.go);
+});
+const relSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');relSvg.id='rel';relSvg.setAttribute('aria-hidden','true');
+const byGo=g=>tl.querySelector(`.ms[data-go="${CSS.escape(g)}"]`);
+const edge=(r,o,dx,dy)=>Math.abs(dy)>18?{x:r.left+r.width/2-o.left,y:(dy>0?r.bottom+3:r.top-3)-o.top}:{x:(dx>0?r.right+3:r.left-3)-o.left,y:r.top+r.height/2-o.top};
+const showRel=b=>{
+  const g=b.dataset.go,links=REL.filter(r=>r[1]===g||r[2]===g);
+  if(!links.length)return;
+  if(!relSvg.isConnected)tl.appendChild(relSvg);
+  const o=tl.getBoundingClientRect();
+  let out=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker><marker id="dt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="var(--ink)"/></marker><marker id="oa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M1,1L9,5L1,9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`;
+  tl.classList.add('focus');b.classList.add('cur');
+  links.forEach(([t,a,z])=>{
+    const ea=byGo(a),ez=byGo(z);if(!ea||!ez)return;
+    (ea===b?ez:ea).classList.add('on');
+    const ra=ea.getBoundingClientRect(),rz=ez.getBoundingClientRect();
+    const ca={x:ra.left+ra.width/2,y:ra.top+ra.height/2},cz={x:rz.left+rz.width/2,y:rz.top+rz.height/2};
+    const p1=edge(ra,o,cz.x-ca.x,cz.y-ca.y),p2=edge(rz,o,ca.x-cz.x,ca.y-cz.y);
+    const dx=p2.x-p1.x,dy=p2.y-p1.y;
+    const d=Math.abs(dy)<24?`M${p1.x},${p1.y} Q${(p1.x+p2.x)/2},${Math.max(-6,Math.min(p1.y,p2.y)-18-Math.abs(dx)*.18)} ${p2.x},${p2.y}`:`M${p1.x},${p1.y} C${p1.x},${p1.y+dy*.5} ${p2.x},${p2.y-dy*.5} ${p2.x},${p2.y}`;
+    out+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-linecap="round"${t==='c'?' stroke-width="2" marker-end="url(#ah)"':t==='p'?' stroke-width="2" stroke-dasharray="7 5" marker-start="url(#dt)" marker-end="url(#dt)"':' stroke-width="2.4" stroke-dasharray="0.1 5" marker-end="url(#oa)"'}/>`;
+  });
+  relSvg.innerHTML=out;
+};
+const hideRel=()=>{tl.classList.remove('focus');tl.querySelectorAll('.ms.on,.ms.cur').forEach(x=>x.classList.remove('on','cur'));relSvg.innerHTML='';};
+tl.addEventListener('mouseover',e=>{const b=e.target.closest('.ms');if(b){hideRel();showRel(b);}});
+tl.addEventListener('mouseout',e=>{const b=e.target.closest('.ms');if(b&&!b.contains(e.relatedTarget))hideRel();});
+tl.addEventListener('focusin',e=>{const b=e.target.closest('.ms');if(b){hideRel();showRel(b);}});
+tl.addEventListener('focusout',hideRel);
+addEventListener('scroll',hideTip,{passive:true});
+document.querySelector('.scroll').addEventListener('scroll',hideTip,{passive:true});
+function goTo(title){
+  const ev=[...document.querySelectorAll('#chapters .ev')].find(x=>x.dataset.t===title);if(!ev)return;
+  for(let t=ev.parentElement.parentElement.closest('.t');t;t=t.parentElement.closest('.t'))setT(t,false);
+  draw();
+  document.querySelectorAll('.ev.hit').forEach(x=>x.classList.remove('hit'));
+  ev.classList.add('hit');
+  ev.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  ev.focus({preventScroll:true});
+  clearTimeout(window.__hitT);window.__hitT=setTimeout(()=>ev.classList.remove('hit'),2500);
+}
+tl.addEventListener('click',e=>{const b=e.target.closest('.ms');if(!b)return;hideTip();goTo(b.dataset.go);});
+if(document.fonts)document.fonts.ready.then(all);
+}
+</script>
+
+</body></html>
